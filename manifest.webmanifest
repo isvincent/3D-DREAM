@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "I Have a Dream｜歷史與英語互動教室",
+  "short_name": "DREAM 英語",
+  "description": "金恩博士〈I Have a Dream〉3D 教學場景：六個教學單元、點讀發音、字詞配對、測驗與學習歷程匯出。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f6f0",
+  "theme_color": "#183e36",
+  "categories": ["education"],
+  "prefer_related_applications": false,
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

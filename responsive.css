@@ -1,0 +1,141 @@
+/* Progressive layout refinements. The original visual system lives in styles.css. */
+:root { --header-height: 78px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-width: 280px; }
+#experience { height: calc(100dvh - var(--header-height)); min-height: 0; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+input, select, textarea { font-size: 16px; }
+.icon-button, .quiet-button, .tool-button { min-height: 44px; }
+.panel-tabs button, .book-mode-switch button, .practice-tabs button,
+.book-controls button, .book-nav button, .passage-audio button,
+.speech-perspectives button, .word-filter button, .story-years button,
+.facts-mode-switch button { min-height: 44px; }
+#panel-content { scroll-padding-block: 16px; }
+#panel-content p, .source-link, .word-card, .historical-note { overflow-wrap: anywhere; }
+.button-row > * { min-width: 0; white-space: normal; line-height: 1.6; }
+.panel-top h2 { text-wrap: balance; }
+.panel-footer { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+.learning-objectives { margin: 20px 0; padding: 16px; border: 1px solid var(--line); border-radius: 5px; background: #eef2e5; }
+.learning-objectives summary { font-size: 15px; font-weight: 600; cursor: pointer; }
+.learning-objectives ul { margin: 12px 0 0; padding-left: 20px; }
+.learning-objectives li { margin: 10px 0; line-height: 1.8; font-size: 15px; }
+.learning-objectives li span { display: block; color: var(--muted); font-size: 13px; }
+#pwa-dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); }
+#pwa-dialog .dialog-head h2 { font-family: var(--sans); font-size: 24px; }
+.pwa-state { margin: 18px 0; padding: 20px; background: #e6eddd; border: 1px solid #c9d6bf; border-radius: 5px; }
+.pwa-state strong { font-size: 20px; display: block; line-height: 1.5; }
+.pwa-state p { font-size: 15px; margin: 10px 0 0; }
+.pwa-notes { padding-left: 20px; font-size: 15px; line-height: 1.9; }
+.pwa-notes li { margin-bottom: 10px; }
+.pwa-meta { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+#pwa-install-help, #pwa-update-note { font-size: 14px; }
+#pwa-update-note { padding: 14px; border-left: 3px solid #b38b37; background: #f0e7ca; }
+#pwa-open.update-ready { box-shadow: inset 0 -2px #b38b37; }
+[hidden] { display: none !important; }
+
+@media (min-width: 761px) {
+  .reading-focus .learning-panel { max-height: calc(100% - 36px); }
+  .reading-focus .parallel-pair:not(.chinese-only) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .tour-stop span { max-width: 78px; white-space: normal; line-height: 1.5; }
+  .tour-strip { gap: 6px; padding-inline: 10px; }
+  .tour-stop { min-width: 0; flex: 1; font-size: 10px; }
+  .tour-strip > .primary-button { padding-inline: 10px; }
+}
+@media (max-width: 1180px) {
+  #pwa-open .button-label { display: none; }
+  #pwa-open { width: 44px; justify-content: center; }
+}
+@media (max-width: 760px) {
+  :root { --header-height: calc(64px + env(safe-area-inset-top)); }
+  .topbar { height: var(--header-height); padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); gap: 4px; }
+  .brand { flex-shrink: 0; font-size: 18px; gap: 6px; }
+  .brand > svg { width: 27px; height: 27px; }
+  .brand-sub { font-size: 7px; letter-spacing: .4px; }
+  .header-actions { gap: 0; }
+  .header-actions .icon-button, .header-actions .quiet-button, #pwa-open { width: 40px; min-width: 40px; height: 44px; }
+  #experience { --mobile-panel-height: clamp(300px, 52%, calc(100% - 110px)); }
+  #scene { bottom: var(--mobile-panel-height); }
+  .learning-panel { height: var(--mobile-panel-height); max-height: calc(100% - 80px); }
+  .panel-top { padding: 10px 12px 8px; }
+  .panel-top h2 { font-size: 15px; letter-spacing: 0; }
+  .panel-top .icon-button { flex-shrink: 0; width: 38px; }
+  .panel-tabs { padding-inline: 8px; }
+  .panel-tabs button, .panel-tabs [data-tab="tasks"] { font-size: 12px; min-height: 44px; padding: 9px 2px; }
+  #panel-content { padding: 18px; }
+  .scene-tools { bottom: calc(var(--mobile-panel-height) + 10px); max-width: calc(100% - 16px); }
+  .scene-tools .icon-button { width: 36px; min-width: 32px; height: 44px; }
+  .scene-tools .tool-button { height: 44px; padding-inline: 5px; }
+  .scene-tools > i { margin-inline: 1px; }
+  .scene-heading { top: 18px; left: 18px; }
+  .scene-heading h1 { font-size: clamp(34px, 11vw, 49px); }
+  .scene-heading .hero-chinese { font-size: 15px; }
+  .speech-scene-card { top: 12px; left: 12px; width: min(280px, calc(100% - 24px)); padding: 10px 14px; }
+  .speech-scene-card h2 { font-size: 17px; }
+  .speech-scene-card small { display: none; }
+  .view-caption { top: 12px; right: 12px; font-size: 10px; }
+  .speech-active .view-caption { display: none; }
+  #toast { bottom: calc(var(--mobile-panel-height) + 68px); }
+  .reading-focus #scene { bottom: 0; }
+  .reading-focus .learning-panel { top: 0; bottom: 0; height: 100%; max-height: 100%; border-radius: 0; }
+  .reading-focus #panel-content { padding: 20px 18px; }
+  .reading-focus .parallel-pair:not(.chinese-only) { grid-template-columns: minmax(0, 1fr); }
+  .reading-focus #toast { bottom: max(60px, env(safe-area-inset-bottom)); }
+  .learning-panel.collapsed { height: 58px; }
+  .panel-is-collapsed #scene { bottom: 58px; }
+  .panel-is-collapsed .scene-tools { bottom: 70px; }
+  .panel-is-collapsed #toast { bottom: 125px; }
+  .reading-focus .learning-panel.collapsed { top: auto; }
+  .video-actions { flex-direction: column; }
+  .video-actions > * { white-space: normal; }
+  .video-theatre-player, .video-lesson-player { min-height: 160px; }
+  .video-lesson-player iframe, .video-theatre-player iframe { min-height: 160px; }
+}
+@media (max-width: 359px) {
+  .brand-sub, .brand > svg { display: none; }
+  .topbar { padding-inline: 8px; }
+  .header-actions .icon-button, .header-actions .quiet-button, #pwa-open { width: 38px; min-width: 38px; }
+  .scene-tools .icon-button { width: 32px; }
+  .panel-top h2 { font-size: 14px; }
+  .book-mode-switch button { font-size: 12px; padding-inline: 4px; }
+  .level-box { flex-wrap: wrap; }
+}
+/* A side panel preserves a usable scene and reading area on short landscape screens. */
+@media (max-height: 560px) and (min-width: 600px) {
+  :root { --header-height: 56px; }
+  .topbar { height: 56px; padding-top: 0; }
+  #experience { height: calc(100dvh - 56px); }
+  #scene, .panel-is-collapsed #scene { bottom: 0; }
+  .learning-panel, .reading-focus .learning-panel { left: auto; right: 8px; top: 8px; bottom: 8px; width: min(46%, 440px); height: auto; max-height: none; border-radius: 7px; }
+  .reading-focus .learning-panel { left: 8px; width: calc(100% - 16px); }
+  .learning-panel.collapsed { top: auto; width: 46%; height: 58px; }
+  .panel-top { padding: 8px 12px; min-height: 48px; }
+  .panel-top h2 { font-size: 15px; }
+  .panel-top .eyebrow { display: none; }
+  #panel-content, .reading-focus #panel-content { padding: 14px 16px; }
+  .panel-tabs button { padding-block: 5px; min-height: 36px; }
+  .panel-footer { padding-block: 6px; }
+  .tour-strip, .lower-left, .view-caption, .hero-chinese { display: none; }
+  .scene-heading { top: 15px; left: 18px; }
+  .scene-heading h1 { font-size: 39px; }
+  .scene-heading .eyebrow { max-width: 40vw; font-size: 9px; }
+  .speech-scene-card { left: 12px; top: 12px; max-width: 43%; padding: 10px 12px; }
+  .speech-scene-card h2 { font-size: 17px; margin: 4px 0; }
+  .speech-scene-card small, .speech-scene-card > span { display: none; }
+  .scene-tools, .panel-is-collapsed .scene-tools { left: 26%; bottom: 12px; transform: translateX(-50%); padding: 2px 4px; max-width: 50%; }
+  .scene-tools .icon-button { width: 32px; min-width: 30px; }
+  #auto-rotate, #motion-toggle, .scene-tools > i { display: none; }
+  #toast { bottom: 20px; max-width: 48%; left: 25%; }
+}
+@media print {
+  html, body { height: auto; overflow: visible; background: white; }
+  .topbar, #scene, .scene-shade, .scene-heading, .speech-scene-card, #hotspots,
+  .scene-tools, .view-caption, .tour-strip, .lower-left, .panel-tabs, .panel-footer,
+  #panel-focus, #panel-collapse, .passage-audio, #toast { display: none !important; }
+  #experience { height: auto; }
+  .learning-panel, .reading-focus .learning-panel { position: static; height: auto; width: 100%; max-height: none; border: 0; box-shadow: none; }
+  #panel-content { overflow: visible; padding: 0; }
+  .parallel-pair, .speech-passage { break-inside: avoid; }
+  a { overflow-wrap: anywhere; }
+}

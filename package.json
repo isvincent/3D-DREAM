@@ -1,0 +1,14 @@
+{
+  "name": "dream-1963-history-lab",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Responsive, offline-ready English learning classroom for I Have a Dream.",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node serve.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs && node scripts/build.mjs --check",
+    "test": "node --test tests/pwa.test.mjs"
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#183e36"><meta name="description" content="走進1963年進軍華盛頓現場，以完整課文中英對照、八幕情境演講、影片、字詞與練習，理解歷史並學習英語。">
+ <title>I Have a Dream｜走進1963・中英互動教室</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23183e36'/%3E%3Cpath d='M12 23h40M15 45h34M20 24v19m12-19v19m12-19v19M12 20l20-9 20 9' stroke='%23eadcb8' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+ <link rel="manifest" href="./manifest.webmanifest">
+ <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+ <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="color-scheme" content="light">
+ <meta name="application-name" content="DREAM 英語教室"><meta name="format-detection" content="telephone=no">
+ <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./responsive.css"><link rel="stylesheet" href="./plus.css">
+ <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+ <script src="./vendor/gsap.min.js" defer></script><script src="./vendor/Tone.js" defer></script>
+ <script type="module" src="./app.js"></script><script type="module" src="./pwa.js"></script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"I Have a Dream｜走進1963・中英互動教室","inLanguage":["zh-Hant","en"],"learningResourceType":"Interactive lesson","educationalUse":"English language learning","isAccessibleForFree":true,"description":"課本中英對照、八幕情境演講、3D歷史現場與英文聽讀練習。"}</script>
+</head>
+<body>
+ <a class="skip-link" href="#panel">跳至教學內容</a>
+ <header class="topbar">
+  <a class="brand" href="./" aria-label="回到首頁"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 13h30M7 30h26M10 15v13m7-13v13m6-13v13m7-13v13M5 10l15-7 15 7"/></svg><span>DREAM<span class="brand-sub">歷史・語言・公民思考</span></span></a>
+  <div class="edition"><span>中文導讀 × 英語學習</span><i></i><span>華盛頓特區・1963</span></div>
+  <div class="header-actions"><button id="pointread-toggle" class="quiet-button" aria-pressed="true" title="點讀：點任何字詞或句子即可發音"><span data-icon="volume"></span><span class="button-label">點讀開</span></button><button id="history-open" class="quiet-button" title="學習歷程與匯出" aria-label="學習歷程與匯出"><span data-icon="book"></span><span class="button-label">學習歷程</span></button><button id="chinese-toggle" aria-label="額外中文提示" class="quiet-button chinese-switch" aria-pressed="false" title="開關額外中文提示"><span class="zh-icon">中</span><span class="button-label">中文提示</span></button><button id="audio-toggle" aria-label="開啟教學聲景" class="quiet-button" aria-pressed="false"><span data-icon="volume"></span><span class="button-label">聲景關</span></button><button id="pwa-open" class="quiet-button" aria-label="安裝與離線學習" title="安裝與離線學習"><span data-icon="download"></span><span class="button-label">離線與安裝</span></button><button id="help-open" class="icon-button" aria-label="操作與學習說明"><span data-icon="help"></span></button><button id="sources-open" aria-label="史料與說明" class="quiet-button"><span data-icon="book"></span><span class="button-label">史料與說明</span></button></div>
+ </header>
+ <main id="experience">
+  <div id="scene" role="img" aria-label="1963年華盛頓國家廣場的3D教學重建，可拖曳旋轉、縮放，或使用導覽地點按鈕。"></div>
+  <div class="scene-shade"></div>
+  <div id="loading" class="loading"><span class="loader"></span><span>正在建立歷史教室……</span></div>
+  <div id="webgl-error" class="webgl-error" hidden><strong>這個裝置目前無法顯示3D場景</strong><p>請使用支援WebGL與硬體加速的瀏覽器，仍可閱讀完整課文、學習字詞並進行英語練習。</p></div>
+  <section class="scene-heading">
+   <div class="eyebrow"><span></span> 1963・為工作與自由進軍華盛頓</div>
+   <h1>I HAVE<br>A <em>DREAM.</em></h1>
+   <p class="hero-chinese">在夢想發聲的地方。</p>
+   <p class="hero-description">從歷史現場，讀懂課文與演講。<br>保留英文，也讓理解從中文出發。</p>
+   <div class="place-line"><span data-icon="pin"></span> 林肯紀念堂・華盛頓特區</div>
+  </section>
+  <section class="speech-scene-card" aria-live="polite"><span>1963年8月28日・情境演講</span><h2 id="speech-scene-title"></h2><p id="speech-scene-place"></p><small>情境視角與黃色導覽標記為教學設計</small></section><div id="hotspots" aria-label="選擇3D現場地點"></div>
+  <div class="scene-tools" aria-label="3D場景操作">
+   <button id="view-reset" class="tool-button" title="回到全景" aria-label="回到全景"><span data-icon="home"></span><span>全景</span></button><i></i>
+   <button id="zoom-in" class="icon-button" title="放大" aria-label="放大"><span data-icon="plus"></span></button><button id="zoom-out" class="icon-button" title="縮小" aria-label="縮小"><span data-icon="minus"></span></button><i></i>
+   <button id="auto-rotate" class="icon-button" title="自動環繞" aria-label="自動環繞" aria-pressed="false"><span data-icon="orbit"></span></button>
+   <button id="motion-toggle" class="icon-button" title="暫停場景動態" aria-label="暫停場景動態" aria-pressed="false"><span data-icon="pause"></span></button>
+   <button id="dash-toggle" class="icon-button" title="現場儀表板" aria-label="現場儀表板" aria-pressed="false"><span data-icon="gauge"></span></button><button id="fullscreen" class="icon-button" title="全螢幕" aria-label="全螢幕"><span data-icon="expand"></span></button>
+  </div>
+  <div class="view-caption"><span data-icon="drag"></span><span class="desktop-hint">拖曳旋轉・滾輪縮放・右鍵平移・點人物對話</span><span class="mobile-hint">單指旋轉・雙指縮放・點人物對話</span></div>
+  <aside id="panel" class="learning-panel" aria-label="歷史與語言教學">
+   <div class="panel-top"><div><span class="eyebrow">你的歷史與語言筆記</span><h2>讀懂文字，也讀懂人的處境</h2></div><button id="panel-focus" class="icon-button" aria-label="放大閱讀" title="放大閱讀" aria-pressed="false"><span data-icon="expand"></span></button><button id="panel-collapse" class="icon-button" aria-label="收合教學面板" aria-expanded="true"><span data-icon="chevron"></span></button></div>
+   <nav class="panel-tabs" aria-label="學習單元" role="tablist"><button role="tab" aria-selected="true" aria-controls="panel-content" id="tab-units" data-tab="units">單元</button><button role="tab" aria-selected="false" aria-controls="panel-content" id="tab-explore" data-tab="explore">探索</button><button role="tab" aria-selected="false" aria-controls="panel-content" id="tab-reading" data-tab="reading">課本文章</button><button role="tab" aria-selected="false" aria-controls="panel-content" id="tab-speech" data-tab="speech">情境演講</button><button role="tab" aria-selected="false" aria-controls="panel-content" id="tab-watch" data-tab="watch">影片</button><button role="tab" aria-selected="false" aria-controls="panel-content" id="tab-words" data-tab="words">字詞</button><button role="tab" aria-selected="false" aria-controls="panel-content" id="tab-tasks" data-tab="tasks">PRACTICE</button><button role="tab" aria-selected="false" aria-controls="panel-content" id="tab-exam" data-tab="exam">測驗</button><button role="tab" aria-selected="false" aria-controls="panel-content" id="tab-facts" data-tab="facts">小故事</button></nav>
+   <div id="panel-content" role="tabpanel" aria-labelledby="tab-units" tabindex="0"><h3>走進歷史，練習英文。</h3><p>本課程包含完整課文與中文對照、情境演講、英文字詞、聽讀及寫作練習。正在載入互動內容……</p></div>
+   <div class="panel-footer"><span id="progress-label">學習足跡 0／30</span><div class="progress-track" role="progressbar" aria-label="學習進度" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="progress-bar"></span></div><button id="export-notes" title="下載學習紀錄" aria-label="下載學習紀錄"><span data-icon="download"></span></button></div>
+  </aside>
+  <div class="lower-left">
+   <div class="map-card"><div class="map-title"><span>現場方位</span><span>N <span class="north-mark">↑</span></span></div><svg id="mini-map" viewBox="0 0 250 76" role="img" aria-label="西側是林肯紀念堂，中間是倒影池，東側是華盛頓紀念碑。"><path d="M12 14h226M12 62h226" stroke="#729486" stroke-width="1" stroke-dasharray="2 4"/><rect x="20" y="25" width="21" height="28" rx="1" fill="#f1eadb"/><path d="M22 29h17m-15 4v15m5-15v15m5-15v15" stroke="#183e36"/><rect x="52" y="32" width="117" height="14" fill="#89aaa5"/><path d="M211 23l4 3v24h-8V26z" fill="#f1eadb"/><circle id="map-position" cx="49" cy="39" r="4" fill="#efbf6a"/><text x="17" y="73">林肯紀念堂</text><text x="93" y="26">倒影池</text><text x="176" y="73">華盛頓紀念碑</text></svg></div>
+   <div class="scene-status"><span class="status-dot"></span><span>3D教學重建</span><span id="fps-label">— FPS</span></div>
+  </div>
+  <div class="tour-strip"><div class="tour-label"><span class="eyebrow">走進歷史的此刻</span><strong>一個夢想，六個現場視角。</strong></div><div id="tour-stops" class="tour-stops"></div><button id="start-tour" class="primary-button"><span data-icon="play"></span><span>開始現場導覽</span></button></div>
+ </main>
+ <dialog id="info-dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon-button" aria-label="關閉視窗"><span data-icon="close"></span></button></div><div id="dialog-body"></div></dialog>
+ <dialog id="pwa-dialog" aria-labelledby="pwa-heading"><div class="dialog-head"><h2 id="pwa-heading">帶著教材，繼續學習。</h2><button id="pwa-close" class="icon-button" aria-label="關閉安裝與離線說明"><span data-icon="close"></span></button></div><p class="small-copy" lang="en">Your classroom, wherever you learn.</p><section class="pwa-state"><strong id="pwa-status" role="status" aria-live="polite">正在準備離線教材……</strong><p id="pwa-detail">首次開啟時，請保持連線，等候課文與3D素材儲存完成。</p></section><p id="pwa-install-help"></p><div class="button-row"><button id="pwa-install" class="primary-button" hidden>安裝教材</button><button id="pwa-check" class="secondary-button">檢查離線教材</button></div><p id="pwa-update-note" hidden>新版教材已下載。更新會重新載入頁面；已儲存的字詞庫、進度與草稿會保留。</p><button id="pwa-update" class="primary-button full-width" hidden>更新教材，重新載入</button><ul class="pwa-notes"><li>課本、中文譯文、情境演講、字詞、練習及3D場景可在下載完成後離線使用。</li><li>點讀可朗讀網頁上所有英文與中文字句。離線發音需裝置有可離線使用的語音。</li><li>YouTube影片與外部史料需要網路；學習紀錄儲存在目前瀏覽器。</li></ul><p id="pwa-network" class="pwa-meta"></p><p id="pwa-version" class="pwa-meta"></p></dialog>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <noscript><div class="no-script">請啟用 JavaScript 使用 3D 場景與互動教材。本網站介紹 Martin Luther King Jr. 於 1963 年 8 月 28 日在Lincoln Memorial發表的演講。</div></noscript>
+</body></html>
